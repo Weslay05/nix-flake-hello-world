@@ -2,6 +2,7 @@
     "cSpell.words": [
         "dont",
         "nixpkgs",
+        "oneshot",
         "pkgs",
         "quickshell",
         "stdenv"

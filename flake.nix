@@ -16,7 +16,7 @@
       });
       
       homeManagerModules.default = {
-        imports = [ ./hm-module.nix ];
+        imports = [ ./home-module.nix ];
         _module.args.self = self;
       };
     };
