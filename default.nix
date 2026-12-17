@@ -5,8 +5,9 @@ stdenv.mkDerivation {
   version = "1.0";
 
   src = ./src;
-  #cmakeBuildDir = "build";
+
   #dontUnpack = true;
+  #dontBuild = true;
 
   nativeBuildInputs = [ cmake ninja ]; # Build tools
   # buildInputs = []; # Build libraries
@@ -14,10 +15,9 @@ stdenv.mkDerivation {
 
   #preInstall = '' '';
 
-  #installPhase = '' '';
-
-  postInstall = ''
+  installPhase = ''
     mkdir -p $out/share/hello-project
-    #cp -r quickshell $out/share/hello-project/
   '';
+
+  #postInstall = '' '';
 }
