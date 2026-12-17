@@ -8,6 +8,7 @@ stdenv.mkDerivation {
 
   #dontUnpack = true;
   #dontBuild = true;
+  #dontPatchShebangs = true;
 
   nativeBuildInputs = [ cmake ninja ]; # Build tools
   # buildInputs = []; # Build libraries

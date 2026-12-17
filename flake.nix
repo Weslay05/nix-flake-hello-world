@@ -1,6 +1,8 @@
 {
   description = "My Hello World project";
-
+  inputs = {
+    #custom-repo = { url = "", inputs.nixpkgs.follows = "nixpkgs"; };
+  };
   outputs = { self, nixpkgs, ... }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
@@ -8,7 +10,9 @@
     in {
       packages = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}
-          .callPackage ./default.nix {};
+          .callPackage ./default.nix {
+            # Here you can pass things like: quickshellPackage = quickshell.packages.${system}.default;
+          };
       });
       
       homeManagerModules.default = {
