@@ -1,4 +1,4 @@
-{ self, config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 let
   cfg = config.programs.hello-project;
@@ -30,7 +30,6 @@ in {
     #    ExecStart = "${cfg.package}/bin/hello-project";
     #    Restart = "on-failure";
     #  };
-    #  Install.WantedBy = [ "graphical-session.target" ];
     #};
 
   };
