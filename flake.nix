@@ -1,7 +1,8 @@
 {
-  description = "My Hello World project";
+  description = "Hello World for a Cpp cmake flake";
   inputs = {
-    #custom-repo = { url = "", inputs.nixpkgs.follows = "nixpkgs"; };
+    nixpkgs = { url = "github:NixOS/nixpkgs/nixos-unstable"; };
+    # quickshell = { url = "github:quickshell-mirror/quickshell"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
   outputs = { self, nixpkgs, ... }:
     let
@@ -11,13 +12,16 @@
       packages = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}
           .callPackage ./default.nix {
-            # Here you can pass things like: quickshellPackage = quickshell.packages.${system}.default;
+            # quickshellPackage = quickshell.packages.${system}.default;
           };
       });
-      
+
+      nixosModules.default = {
+        imports = [ ./nixos-module.nix ];
+      };
+
       homeManagerModules.default = {
         imports = [ ./home-module.nix ];
-        _module.args.self = self;
       };
     };
 }

@@ -1,29 +1,34 @@
-{ self, config, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.programs.hello-project;
-  package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
-  options.programs.hello-project.enable =
-    lib.mkEnableOption "Hello Project";
+  options.programs.hello-project = {
+    enable = lib.mkEnableOption "Hello Project";
+
+    package = lib.mkOption {
+      type = lib.types.package;
+      description = "Package for Hello Project.";
+    };
+  };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ package ];
+    home.packages = [ cfg.package ];
 
-    systemd.user.services.hello-project = {
-      Unit = {
-        Description = "Hello Project";
-      };
+    programs.home-manager.enable = true;
 
-      Service = {
-        Type = "oneshot";
-        ExecStart = "${package}/bin/hello-project";
-      };
+    #systemd.user.services.hello-project = {
+    #  Unit = {
+    #    Description = "Illogical Impulse Quickshell";
+    #    PartOf = [ "graphical-session.target" ];
+    #    After = [ "graphical-session.target" ];
+    #  };
+    #  Service = {
+    #    ExecStart = "${cfg.package}/bin/hello-project";
+    #    Restart = "on-failure";
+    #  };
+    #  Install.WantedBy = [ "graphical-session.target" ];
+    #};
 
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
-    };
-    
   };
 }

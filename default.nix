@@ -6,19 +6,20 @@ stdenv.mkDerivation {
 
   src = ./src;
 
-  #dontUnpack = true;
-  #dontBuild = true;
-  #dontPatchShebangs = true;
+  nativeBuildInputs = [
+    cmake
+    ninja
+  ];
 
-  nativeBuildInputs = [ cmake ninja ]; # Build tools
-  # buildInputs = []; # Build libraries
-  # propagatedBuildInputs = []; # propagated into apps depending on this
-
-  #preInstall = '' '';
+  cmakeBuildType = "RelWithDebInfo"; # Options [ Debug, Release, RelWithDebInfo and MinSizeRel ]
 
   installPhase = ''
     mkdir -p $out/share/hello-project
-  '';
+    cp -r . $out/share/hello-project/
 
-  #postInstall = '' '';
+    mkdir -p $out/bin/
+    cp ./hello-project $out/bin/
+
+    rm -rf $out/share/hello-project
+  '';
 }
