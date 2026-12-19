@@ -20,16 +20,16 @@ in {
 
     #systemd.services.hello-project
     #systemd.user.services.hello-project = {
-    #  Unit = {
-    #    Description = "Hello Project";
-    #    PartOf = [ "graphical-session.target" ];
-    #    After = [ "graphical-session.target" ];
-    #  };
-    #  Service = {
+    #  description = "Hello Project";
+    #  
+    #  wantedBy = [ "graphical-session.target" ];
+    #  partOf = [ "graphical-session.target" ];
+    #  after = [ "graphical-session.target" ];
+    #  
+    #  serviceConfig = {
     #    ExecStart = "${cfg.package}/bin/hello-project";
     #    Restart = "on-failure";
     #  };
-    #  Install.WantedBy = [ "graphical-session.target" ];
     #};
 
   };
