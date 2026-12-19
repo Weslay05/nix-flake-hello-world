@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ self, config, lib, pkgs, ... }:
 
 let
   cfg = config.programs.hello-project;
@@ -8,19 +8,21 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = cfg.package;
+      # default = cfg.package; Calling yourself is illegal
       description = "Package for Hello Project.";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ cfg.package ];
+    home.packages = [
+      cfg.package
+    ];
 
     programs.home-manager.enable = true;
 
     #systemd.user.services.hello-project = {
     #  Unit = {
-    #    Description = "Illogical Impulse Quickshell";
+    #    Description = "Hello Project";
     #    PartOf = [ "graphical-session.target" ];
     #    After = [ "graphical-session.target" ];
     #  };
