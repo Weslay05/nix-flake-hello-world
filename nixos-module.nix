@@ -8,6 +8,7 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
+      default = cfg.package;
       description = "Package for Hello Project.";
     };
   };
@@ -15,6 +16,7 @@ in {
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
 
+    #systemd.services.illogical-impulse
     #systemd.user.services.illogical-impulse = {
     #  Unit = {
     #    Description = "Illogical Impulse Quickshell";
